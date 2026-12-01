@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LORD'S ESPORTS Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090711;color:#fff;font:15px system-ui,Arial}header{padding:20px;background:#130d20;border-bottom:1px solid #3b2854;display:flex;justify-content:space-between;align-items:center}h1{font-size:19px;margin:0;color:#f3c969}main{max-width:1050px;margin:30px auto;padding:0 18px}.panel{background:#171122;border:1px solid #3a2850;border-radius:14px;padding:22px;margin:18px 0}.hidden{display:none}input,select,button{font:inherit;padding:11px;border-radius:8px;border:1px solid #493363;background:#0d0915;color:white}input,select{width:100%;margin:6px 0 12px}button{cursor:pointer;background:#f3c969;color:#160d20;font-weight:800;border:0}button.danger{background:#6b2944;color:white}button.secondary{background:#9b5cff;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}table{width:100%;border-collapse:collapse;min-width:650px}td,th{text-align:left;padding:12px;border-bottom:1px solid #342344;font-size:13px}th{color:#f3c969} .scroll{overflow:auto}.muted{color:#b7aec8}.msg{color:#a6f3c2;min-height:22px}.item{padding:13px 0;border-bottom:1px solid #342344}.item:last-child{border:0}.small{font-size:12px;color:#b7aec8}
+</style></head><body>
+<header><h1>♛ LORD'S ESPORTS — ADMIN</h1><button id="logout" class="hidden">Log out</button></header>
+<main>
+<section id="loginPanel" class="panel"><h2>Admin login</h2><p class="muted">Sign in to manage registrations, tournaments and leaderboard.</p>
+<form id="loginForm"><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button>Sign in</button></form><p id="loginMsg" class="msg"></p></section>
+<div id="dashboard" class="hidden">
+  <section class="panel"><h2>Player registrations</h2><p class="muted">Review applications and update their status.</p><div id="registrations" class="scroll">Loading…</div></section>
+  <section class="panel"><h2>Tournaments</h2><form id="tournamentForm" class="grid"><input name="title" placeholder="Tournament title" required><input name="event_date" placeholder="Date / time"><input name="details" placeholder="Details"><select name="status"><option>Upcoming</option><option>Live</option><option>Completed</option><option>Cancelled</option></select><button>Add tournament</button></form><div id="tournaments"></div></section>
+  <section class="panel"><h2>Leaderboard</h2><form id="playerForm" class="grid"><input name="player" placeholder="Player name" required><input name="role" placeholder="Role (e.g. IGL)"><input name="points" type="number" min="0" placeholder="Points" value="0"><input name="rank_order" type="number" min="1" placeholder="Rank" value="100"><button>Add player</button></form><div id="players"></div></section>
+  <p id="actionMsg" class="msg"></p>
+</div>
+</main>
+<script>
+let token=localStorage.getItem('lords_admin_token')||'';
+const $=id=>document.getElementById(id);
+async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opts.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Request failed');return d}
+function show(){ $('loginPanel').classList.toggle('hidden',!!token);$('dashboard').classList.toggle('hidden',!token);$('logout').classList.toggle('hidden',!token);if(token)refresh().catch(e=>{ $('actionMsg').textContent=e.message; if(e.message.includes('login'))logout()})}
+function logout(){token='';localStorage.removeItem('lords_admin_token');show()}
+$('logout').onclick=logout;
+$('loginForm').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));try{const d=await api('/api/admin/login',{method:'POST',body:JSON.stringify(f)});token=d.token;localStorage.setItem('lords_admin_token',token);$('loginMsg').textContent='';show()}catch(err){$('loginMsg').textContent=err.message}};
+async function refresh(){await Promise.all([loadRegistrations(),loadTournaments(),loadPlayers()])}
+async function loadRegistrations(){const rows=await api('/api/admin/registrations');$('registrations').innerHTML=rows.length?'<table><thead><tr><th>Player</th><th>Contact</th><th>Role</th><th>Status</th><th>Submitted</th><th>Actions</th></tr></thead><tbody>'+rows.map(x=>`<tr><td>${esc(x.player)}</td><td>${esc(x.contact)}</td><td>${esc(x.role)}</td><td>${esc(x.status)}</td><td>${esc(x.created_at)}</td><td><select onchange="statusReg(${x.id},this.value)"><option ${x.status==='Pending'?'selected':''}>Pending</option><option ${x.status==='Approved'?'selected':''}>Approved</option><option ${x.status==='Rejected'?'selected':''}>Rejected</option></select> <button class="danger" onclick="deleteReg(${x.id})">Delete</button></td></tr>`).join('')+'</tbody></table>':'<p class="muted">No registrations yet.</p>'}
+async function statusReg(id,status){await api('/api/admin/registrations/'+id,{method:'PATCH',body:JSON.stringify({status})});$('actionMsg').textContent='Registration updated.'}
+async function deleteReg(id){if(!confirm('Delete this registration?'))return;await api('/api/admin/registrations/'+id,{method:'DELETE'});loadRegistrations()}
+async function loadTournaments(){const rows=await api('/api/tournaments');$('tournaments').innerHTML=rows.map(x=>`<div class="item"><b>${esc(x.title)}</b> — ${esc(x.status)}<div class="small">${esc(x.event_date||'Date TBA')} · ${esc(x.details||'')}</div><button class="danger" onclick="deleteTournament(${x.id})">Delete</button></div>`).join('')||'<p class="muted">No tournaments added.</p>'}
+$('tournamentForm').onsubmit=async e=>{e.preventDefault();await api('/api/admin/tournaments',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});e.target.reset();loadTournaments();$('actionMsg').textContent='Tournament added.'};
+async function deleteTournament(id){if(!confirm('Delete tournament?'))return;await api('/api/admin/tournaments/'+id,{method:'DELETE'});loadTournaments()}
+async function loadPlayers(){const rows=await api('/api/leaderboard');$('players').innerHTML=rows.map((x,i)=>`<div class="item">#${i+1} <b>${esc(x.player)}</b> · ${esc(x.role)} · ${x.points} pts <button class="danger" onclick="deletePlayer(${x.id})">Delete</button></div>`).join('')||'<p class="muted">No leaderboard players added.</p>'}
+$('playerForm').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));f.points=Number(f.points);f.rank_order=Number(f.rank_order);await api('/api/admin/leaderboard',{method:'POST',body:JSON.stringify(f)});e.target.reset();loadPlayers();$('actionMsg').textContent='Player added.'};
+async function deletePlayer(id){if(!confirm('Delete player?'))return;await api('/api/admin/leaderboard/'+id,{method:'DELETE'});loadPlayers()}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+show();
+</script></body></html>

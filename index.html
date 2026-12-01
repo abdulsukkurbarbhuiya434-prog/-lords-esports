@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="LORD'S ESPORTS — BGMI community, scrims, tournaments and competitive gaming.">
+<title>LORD'S ESPORTS | BGMI Community</title>
+<style>
+:root{--bg:#090711;--panel:#13101e;--panel2:#1b1529;--purple:#9b5cff;--purple2:#6c35d8;--gold:#f3c969;--muted:#b7aec8;--white:#fff;--line:rgba(190,150,255,.18);--glow:0 0 32px rgba(155,92,255,.23)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 12% 8%,rgba(106,53,216,.2),transparent 36%),radial-gradient(ellipse at 90% 42%,rgba(243,201,105,.08),transparent 28%),linear-gradient(135deg,#090711,#0d0918 55%,#08070e)}
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:#d6b4ff;box-shadow:0 0 12px #b47aff;opacity:.55;animation:float var(--d) linear infinite}@keyframes float{from{transform:translateY(105vh) translateX(0);opacity:0}15%{opacity:.7}to{transform:translateY(-10vh) translateX(var(--x));opacity:0}}
+header{position:sticky;top:0;z-index:20;background:rgba(9,7,17,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:1.5px}.crest{width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--gold);clip-path:polygon(50% 0,92% 17%,85% 76%,50% 100%,15% 76%,8% 17%);background:linear-gradient(145deg,#29183e,#100d19);color:var(--gold);font-size:22px;text-shadow:0 0 12px var(--gold)}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:3px;margin-top:2px}.navlinks{display:flex;align-items:center;gap:27px;color:#d8d0e5;font-size:13px;font-weight:700}.navlinks a:hover{color:var(--gold)}.nav-cta,.btn{border:0;border-radius:9px;padding:12px 18px;font-weight:900;letter-spacing:.4px;cursor:pointer;transition:.25s}.nav-cta,.btn-primary{color:#140d1e;background:linear-gradient(110deg,var(--gold),#ffe6a2);box-shadow:0 8px 26px rgba(243,201,105,.16)}.nav-cta:hover,.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:8px 11px;font-size:20px}
+.hero{max-width:1180px;margin:auto;min-height:650px;padding:85px 22px 70px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:38px;position:relative}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:900;text-transform:uppercase}.hero h1{font-size:clamp(48px,7vw,88px);line-height:.92;letter-spacing:-4px;margin:20px 0 18px;font-weight:1000}.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--gold);text-shadow:0 0 35px rgba(243,201,105,.13)}.hero p{max-width:530px;color:var(--muted);line-height:1.8;font-size:16px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:29px}.btn-secondary{background:rgba(155,92,255,.12);color:#e6d8ff;border:1px solid rgba(155,92,255,.55)}.hero-meta{display:flex;gap:28px;margin-top:42px}.metric strong{display:block;font-size:23px;color:var(--gold)}.metric span{font-size:10px;color:#a99fb8;letter-spacing:1.5px;text-transform:uppercase}
+.hero-art{position:relative;min-height:440px;display:grid;place-items:center}.orb{width:min(390px,85vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 48% 45%,rgba(166,102,255,.26),rgba(80,37,131,.1) 42%,transparent 69%);border:1px solid rgba(190,140,255,.22);box-shadow:0 0 80px rgba(126,68,211,.2),inset 0 0 60px rgba(155,92,255,.1);display:grid;place-items:center;animation:pulse 5s ease-in-out infinite}.crest-big{width:245px;height:290px;clip-path:polygon(50% 0,94% 17%,87% 77%,50% 100%,13% 77%,6% 17%);display:grid;place-items:center;background:linear-gradient(145deg,#35204d,#100b1a 65%);border:2px solid var(--gold);filter:drop-shadow(0 0 24px rgba(243,201,105,.24));position:relative}.crest-big:before{content:"♛";font-size:100px;color:var(--gold);text-shadow:0 0 24px rgba(243,201,105,.55)}.crest-big:after{content:"LORD'S";position:absolute;bottom:66px;font-weight:1000;letter-spacing:5px;font-size:21px;color:white}.orbit{position:absolute;width:460px;height:150px;border:1px solid rgba(243,201,105,.28);border-radius:50%;transform:rotate(-28deg)}.orbit.two{transform:rotate(58deg);width:430px;border-color:rgba(155,92,255,.35)}.floating-tag{position:absolute;padding:12px 15px;background:rgba(20,15,31,.9);border:1px solid var(--line);border-radius:10px;box-shadow:var(--glow);font-size:11px;font-weight:900;letter-spacing:1px}.tag-one{top:13%;right:0;color:var(--gold)}.tag-two{bottom:14%;left:0;color:#c7a7ff}
+section{padding:82px 22px}.container{max-width:1180px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:34px}.section-head h2{font-size:clamp(30px,4vw,46px);margin:9px 0 0;letter-spacing:-1.5px}.section-head p{max-width:450px;color:var(--muted);line-height:1.7;margin:0}.gold{color:var(--gold)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(145deg,rgba(31,22,47,.92),rgba(15,12,23,.95));border:1px solid var(--line);border-radius:16px;padding:25px;position:relative;overflow:hidden;transition:.3s}.card:hover{transform:translateY(-7px);border-color:rgba(243,201,105,.5);box-shadow:var(--glow)}.card-icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:rgba(155,92,255,.15);font-size:23px;margin-bottom:20px}.card h3{margin:0 0 10px;font-size:19px}.card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}.card .mini{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:900;text-transform:uppercase;margin-top:18px;display:block}
+.tournament{background:linear-gradient(105deg,rgba(75,38,121,.45),rgba(22,15,34,.85));border:1px solid rgba(177,126,255,.28);border-radius:20px;padding:34px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px}.tournament h3{font-size:27px;margin:9px 0}.tournament p{color:var(--muted);line-height:1.7;margin:0}.status{display:inline-block;color:#a6f3c2;background:rgba(53,191,116,.12);border:1px solid rgba(88,220,145,.28);border-radius:30px;padding:6px 10px;font-size:10px;font-weight:900;letter-spacing:1px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:rgba(18,14,27,.8)}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:17px 20px;border-bottom:1px solid rgba(190,150,255,.1);font-size:13px}th{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase}td{color:#ddd5e8}tr:last-child td{border-bottom:0}.rank{color:var(--gold);font-weight:950}.player{display:flex;align-items:center;gap:10px;font-weight:800}.avatar{width:31px;height:31px;border-radius:9px;background:linear-gradient(135deg,#7b42c7,#251638);display:grid;place-items:center}
+.join-panel{border:1px solid rgba(243,201,105,.28);border-radius:22px;padding:40px;background:radial-gradient(ellipse at 100% 0,rgba(155,92,255,.23),transparent 45%),linear-gradient(130deg,#1a1128,#100d18);display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.join-panel h2{font-size:clamp(30px,4vw,43px);line-height:1.05;margin:12px 0}.join-panel p{color:var(--muted);line-height:1.8}.form{display:grid;gap:12px}.form input,.form select{width:100%;padding:14px 15px;background:#0c0913;border:1px solid rgba(190,150,255,.25);border-radius:9px;color:white;outline:none}.form input:focus,.form select:focus{border-color:var(--purple)}.form small{color:#a99fb8;line-height:1.5}.notice{display:none;padding:12px;border-radius:9px;background:rgba(68,180,119,.12);color:#a6f3c2;font-size:13px}
+footer{border-top:1px solid var(--line);padding:28px 22px;color:#a99fb8}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}.footer-brand{color:white;font-weight:950;letter-spacing:1px}.socials{display:flex;gap:17px}.socials a:hover{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}.backtop{position:fixed;right:20px;bottom:20px;width:43px;height:43px;border:1px solid var(--line);border-radius:50%;background:#1b1428;color:var(--gold);display:grid;place-items:center;z-index:10}
+@media(max-width:800px){.navlinks{display:none;position:absolute;top:72px;left:12px;right:12px;padding:20px;background:#120d1e;border:1px solid var(--line);border-radius:12px;flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{grid-template-columns:1fr;padding-top:65px;text-align:center}.hero p{margin-inline:auto}.hero-actions,.hero-meta{justify-content:center}.hero-art{min-height:370px}.orb{width:310px}.crest-big{transform:scale(.8)}.orbit{width:350px}.orbit.two{width:330px}.section-head{display:block}.section-head p{margin-top:14px}.cards{grid-template-columns:1fr 1fr}.join-panel{grid-template-columns:1fr}.tournament{grid-template-columns:1fr}.tournament .btn{justify-self:start}}
+@media(max-width:520px){.hero h1{letter-spacing:-2.5px}.hero-meta{gap:17px}.metric strong{font-size:19px}.hero-art{min-height:320px}.orb{width:265px}.crest-big{transform:scale(.68)}.orbit{width:300px;height:110px}.orbit.two{width:285px}.tag-one{right:-2px}.tag-two{left:-2px}.cards{grid-template-columns:1fr}section{padding:65px 18px}.tournament,.join-panel{padding:24px}.footer-inner{display:block}.socials{margin-top:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="particles" aria-hidden="true"></div>
+<header>
+  <nav class="nav">
+    <a class="brand" href="#home"><span class="crest">♛</span><span>LORD'S ESPORTS<small>BGMI COMMUNITY</small></span></a>
+    <div class="navlinks" id="navlinks">
+      <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#events">TOURNAMENTS</a><a href="#leaderboard">LEADERBOARD</a><a href="#join">JOIN US</a>
+    </div>
+    <a class="nav-cta" href="#join">JOIN THE SQUAD ↗</a>
+    <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">✦ THE BATTLEGROUNDS COMMUNITY ✦</div>
+    <h1>RULE THE <span>BATTLEGROUND.</span></h1>
+    <p>Welcome to <b class="gold">LORD'S ESPORTS</b> — a home for BGMI players who play smart, push limits and rise together. Find your squad, sharpen your skills and make every drop count.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#join">JOIN THE COMMUNITY ↗</a><a class="btn btn-secondary" href="#events">EXPLORE EVENTS</a></div>
+    <div class="hero-meta"><div class="metric"><strong>BGMI</strong><span>Our battleground</span></div><div class="metric"><strong>4-PERSON</strong><span>Squad spirit</span></div><div class="metric"><strong>ONE GOAL</strong><span>Victory together</span></div></div>
+  </div>
+  <div class="hero-art" aria-label="LORD'S ESPORTS crown emblem">
+    <div class="orbit"></div><div class="orbit two"></div><div class="orb"><div class="crest-big"></div></div>
+    <div class="floating-tag tag-one">♛ EST. FOR GLORY</div><div class="floating-tag tag-two">#LORDSESPORTS</div>
+  </div>
+</section>
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal"><div><div class="eyebrow">WHO WE ARE</div><h2>MORE THAN A <span class="gold">SQUAD.</span></h2></div><p>We bring BGMI fans and competitive players together through teamwork, practice, friendly competition and a shared love for the game.</p></div>
+    <div class="cards">
+      <article class="card reveal"><div class="card-icon">🎯</div><h3>Play With Purpose</h3><p>Build game sense, improve rotations and make smarter decisions with teammates who want to grow.</p><span class="mini">SKILL • STRATEGY</span></article>
+      <article class="card reveal"><div class="card-icon">🤝</div><h3>Find Your People</h3><p>Connect with fellow BGMI players, form squads and create friendships beyond the battlefield.</p><span class="mini">SQUAD • COMMUNITY</span></article>
+      <article class="card reveal"><div class="card-icon">🏆</div><h3>Compete & Rise</h3><p>Take part in community challenges and tournaments as the community grows.</p><span class="mini">COMPETE • CONQUER</span></article>
+    </div>
+  </div>
+</section>
+<section id="events">
+  <div class="container">
+    <div class="section-head reveal"><div><div class="eyebrow">LOCK IN • DROP IN</div><h2>COMMUNITY <span class="gold">EVENTS.</span></h2></div><p>Keep an eye on this space for scrims, custom rooms and tournament announcements.</p></div>
+    <div class="tournament reveal"><div><span class="status">COMMUNITY EVENTS</span><h3>Next Drop: <span class="gold">Coming Soon</span></h3><p>Event dates, room details, entry rules and prize information will be announced by the LORD'S ESPORTS admins. Stay connected so you don't miss the call.</p></div><a class="btn btn-primary" href="#join">GET UPDATES ↗</a></div>
+  </div>
+</section>
+<section id="leaderboard">
+  <div class="container">
+    <div class="section-head reveal"><div><div class="eyebrow">THE HALL OF FAME</div><h2>TOP <span class="gold">PLAYERS.</span></h2></div><p>A preview leaderboard layout. Add verified player names and stats when your community rankings are ready.</p></div>
+    <div class="table-wrap reveal"><table><thead><tr><th>Rank</th><th>Player</th><th>Role</th><th>Status</th></tr></thead><tbody>
+      <tr><td class="rank">01</td><td><div class="player"><span class="avatar">♛</span>Player One</div></td><td>Assaulter</td><td><span class="gold">To be updated</span></td></tr>
+      <tr><td class="rank">02</td><td><div class="player"><span class="avatar">⚡</span>Player Two</div></td><td>IGL</td><td>To be updated</td></tr>
+      <tr><td class="rank">03</td><td><div class="player"><span class="avatar">✦</span>Player Three</div></td><td>Support</td><td>To be updated</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+<section id="join">
+  <div class="container">
+    <div class="join-panel reveal">
+      <div><div class="eyebrow">YOUR SQUAD IS WAITING</div><h2>READY TO JOIN <span class="gold">THE LORDS?</span></h2><p>Want to play, team up or hear about upcoming BGMI events? Send your details using the form. Send your details and the LORD'S ESPORTS admins can review your join request.</p><div class="hero-actions"><a class="btn btn-secondary" href="#home">BACK TO TOP ↑</a></div></div>
+      <form class="form" id="joinForm">
+        <input name="player" placeholder="Your player / in-game name" required maxlength="30">
+        <input name="contact" placeholder="WhatsApp number or email" required maxlength="80">
+        <select name="role" required><option value="">Preferred role</option><option>Assaulter</option><option>IGL</option><option>Sniper</option><option>Support</option><option>Casual player</option></select>
+        <button class="btn btn-primary" type="submit">SEND JOIN REQUEST ↗</button>
+        <div class="notice" id="notice" role="status"></div>
+        <small>By submitting, you agree that a community admin may contact you about LORD'S ESPORTS activities.</small>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="footer-inner"><div><div class="footer-brand">♛ LORD'S ESPORTS</div><div style="margin-top:7px">Rule The Game. Own The Victory.</div></div><div class="socials"><a href="#join">COMMUNITY</a><a href="#events">EVENTS</a><a href="#leaderboard">RANKINGS</a></div><div>© <span id="year"></span> LORD'S ESPORTS. Made for the squad.</div></div></footer>
+<a class="backtop" href="#home" aria-label="Back to top">↑</a>
+<script>
+const particleHost=document.getElementById('particles');
+for(let i=0;i<34;i++){const p=document.createElement('i');p.className='particle';p.style.left=Math.random()*100+'%';p.style.setProperty('--d',(9+Math.random()*17)+'s');p.style.setProperty('--x',(Math.random()*130-65)+'px');p.style.animationDelay=(-Math.random()*22)+'s';particleHost.appendChild(p)}
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
+menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰'});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('joinForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.currentTarget, button=form.querySelector('button'), notice=document.getElementById('notice');
+  const payload=Object.fromEntries(new FormData(form).entries());
+  button.disabled=true; button.textContent='SENDING...'; notice.style.display='none';
+  try {
+    const response=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||'Could not submit your request.');
+    notice.textContent='Registration submitted! Your request ID is '+data.id+'. The LORD\'S ESPORTS admins can now review it.';
+    notice.style.display='block'; form.reset();
+  } catch(err) {
+    notice.textContent=err.message+' Please try again later.';
+    notice.style.display='block';
+  } finally { button.disabled=false; button.textContent='SEND JOIN REQUEST ↗'; }
+});
+</script>
+</body>
+</html>
